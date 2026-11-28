@@ -126,14 +126,15 @@
         /* ===== hero intro text: big bold headline + script accents + airy body ===== */
         .hero-intro { max-width: 42rem; margin-inline: auto; text-align: center; }
         .hero-intro > * + * { margin-top: 1.5rem; }
-        .hi-title { font-family: 'Rubik', 'Heebo', sans-serif; font-weight: 700; color: #3b3731; font-size: clamp(1.9rem, 1.2rem + 3.4vw, 3.25rem); line-height: 1.18; letter-spacing: -0.01em; text-wrap: balance; }
+        .hi-title { font-family: 'Rubik', 'Heebo', sans-serif; font-weight: 700; color: #3b3731; font-size: clamp(1.65rem, 1.2rem + 2.4vw, 2.5rem); line-height: 1.18; letter-spacing: -0.01em; text-wrap: balance; }
         .hi-title em { font-style: normal; color: #54692c; }
-        .hi-script { font-family: 'Gveret Levin', 'Playpen Sans Hebrew', cursive; font-weight: 400; color: #54692c; font-size: clamp(1.75rem, 1.3rem + 2.2vw, 2.6rem); line-height: 1.3; letter-spacing: 0.01em; }
+        .hi-script { font-family: 'Gveret Levin', 'Playpen Sans Hebrew', cursive; font-weight: 400; color: #54692c; font-size: clamp(1.875rem, 1.45rem + 1.5vw, 2.75rem); line-height: 1.3; letter-spacing: 0.01em; }
         .hi-body { font-family: 'Rubik', 'Heebo', sans-serif; font-weight: 400; color: #4a453d; font-size: clamp(1.05rem, 1rem + 0.5vw, 1.3rem); line-height: 1.95; }
         .hi-strong { font-family: 'Rubik', 'Heebo', sans-serif; font-weight: 600; color: #3b3731; font-size: clamp(1.15rem, 1.05rem + 0.6vw, 1.45rem); line-height: 1.85; }
         .hero-intro .hi-script + .hi-body { margin-top: 1.25rem; }
         .hero-intro .hi-body + .hi-script { margin-top: 2.25rem; }
         .hero-intro .hi-script + .hi-strong { margin-top: 1.25rem; }
+        .hero-intro .hi-strong + .hi-script { margin-top: 2.25rem; }
         .hero-name { font-size: clamp(1.875rem, 1.45rem + 1.5vw, 2.75rem); line-height: 1.2; }
         body .font-bold { font-weight: 600; }
         body .font-semibold { font-weight: 500; }
@@ -146,6 +147,10 @@
         }
         .wa-btn { background-color: #25D366; }
         .wa-btn:hover { background-color: #1ebe5b; }
+        /* ===== first-session section ===== */
+        .fs-flow { display: flex; flex-direction: column; gap: 1.75rem; }
+                .fs-item h3 { font-family: 'Rubik', 'Heebo', sans-serif !important; font-weight: 500 !important; font-size: clamp(1.3rem, 1.2rem + 0.5vw, 1.5rem); line-height: 1.5; letter-spacing: normal; margin: 0 0 0.5rem; }
+        .fs-item p { margin: 0; }
         /* ===== Accessibility widget (phones only, like the WhatsApp button) ===== */
         .floating-wa { position: fixed; left: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); z-index: 40; }
         .hdr-circle { width: 2.5rem; height: 2.5rem; border-radius: 9999px; border: 0; display: inline-flex; align-items: center; justify-content: center; flex: none; cursor: pointer; transition: background-color .2s ease; }
@@ -217,7 +222,20 @@ h1.hero-name + p { font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2rem); }
 h1.hero-name + p + p, h1.hero-name + p + p + p { font-size: clamp(1.2rem, 1rem + 0.8vw, 1.5rem); }
 header .font-bold.text-base { font-size: 1.2rem; }
 header .text-xs { font-size: 0.85rem; }
-header nav.text-sm { font-size: 1rem; }
+/* header: two colors only - ink #3b3731 and green #54692c */
+body header .hdr-line { display: block; }
+body header .hdr-name, body header .hdr-role { display: block; font-weight: 600; font-size: 1.1rem; line-height: 1.35; letter-spacing: 0; color: #54692c; }
+body header .hdr-sep { display: none; }
+body header .hdr-sub { display: block; margin-top: 0.2rem; font-weight: 400; font-size: 0.78rem; line-height: 1.4; letter-spacing: 0.01em; color: #3b3731; }
+@media (min-width: 768px) {
+    body header .hdr-line { display: flex; align-items: center; gap: 0.6rem; }
+    body header .hdr-name, body header .hdr-role { font-size: 1.3rem; }
+    body header .hdr-sep { display: block; width: 1.5px; height: 1.4rem; background: #54692c; border-radius: 1px; }
+    body header .hdr-sub { margin-top: 0.3rem; font-size: 0.92rem; }
+}
+@media (min-width: 768px) {
+    #mobile-menu { padding-inline: max(1.5rem, calc((100vw - 80rem) / 2 + 2rem)); }
+}
 </style>
 <script>
     // Microsoft Clarity - loaded after page load so it doesn't hurt mobile speed
@@ -241,19 +259,14 @@ header nav.text-sm { font-size: 1rem; }
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
             <div class="flex items-center gap-4">
                 <div class="block text-right">
-                    <span class="block font-bold text-base text-warmdark tracking-tight">ד"ר שי רביד</span>
-                    <span class="block text-xs text-sage-700 font-medium">פסיכותרפיסט גוף-נפש</span>
+                    <div class="hdr-line">
+                        <span class="hdr-name">ד"ר שי רביד</span>
+                        <span class="hdr-sep" aria-hidden="true"></span>
+                        <span class="hdr-role">פסיכותרפיסט גוף-נפש</span>
+                    </div>
+                    <span class="hdr-sub">טיפול פרטני בפרדס חנה או אונליין</span>
                 </div>
             </div>
-
-            <!-- Desktop Nav Links -->
-            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-700">
-                <a href="#about" class="hover:text-sage-700 transition">נעים להכיר</a>
-                <a href="#who-for" class="hover:text-sage-700 transition">מתי הטיפול יכול לעזור?</a>
-                <a href="#credentials" class="hover:text-sage-700 transition">עיסוק והשכלה</a>
-                <a href="#contact" class="hover:text-sage-700 transition">יצירת קשר</a>
-                <a href="#method" class="hover:text-sage-700 transition">על שיטת הטיפול</a>
-            </nav>
 
             <!-- Call to Action button top -->
             <div class="menu-end flex items-center gap-3">
@@ -262,20 +275,21 @@ header nav.text-sm { font-size: 1rem; }
                         <svg class="ic text-xl" aria-hidden="true" focusable="false"><use href="#i-universal-access"/></svg>
                     </button>
                 </div>
-                <button id="mobile-menu-btn" type="button" aria-label="תפריט" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden p-2 text-warmdark focus:outline-none">
+                <button id="mobile-menu-btn" type="button" aria-label="תפריט" aria-expanded="false" aria-controls="mobile-menu" class="p-2 text-warmdark focus:outline-none">
                     <svg class="ic text-2xl" aria-hidden="true" focusable="false"><use href="#i-bars"/></svg>
                 </button>
             </div>
         </div>
 
         <!-- Mobile dropdown menu -->
-        <div id="mobile-menu" class="hidden md:hidden bg-cream-100 border-b border-cream-200 px-6 py-4 space-y-3">
+        <div id="mobile-menu" class="hidden bg-cream-100 border-b border-cream-200 px-6 py-4 space-y-3">
             <a href="#about" class="block text-gray-700 hover:text-sage-700 font-medium py-1">נעים להכיר</a>
             <a href="#who-for" class="block text-gray-700 hover:text-sage-700 font-medium py-1">מתי הטיפול יכול לעזור?</a>
             <a href="#credentials" class="block text-gray-700 hover:text-sage-700 font-medium py-1">עיסוק והשכלה</a>
+            <a href="#first-session" class="block text-gray-700 hover:text-sage-700 font-medium py-1">פגישה ראשונה</a>
             <a href="#contact" class="block text-gray-700 hover:text-sage-700 font-medium py-1">יצירת קשר</a>
             <a href="#method" class="block text-gray-700 hover:text-sage-700 font-medium py-1">על שיטת הטיפול</a>
-            <div class="pt-2 border-t border-cream-200 flex flex-col gap-2">
+            <div class="pt-2 border-t border-cream-200 flex flex-col gap-2 md:hidden">
                 <a href="tel:+972543162122" class="flex items-center justify-center gap-2 bg-cream-50 border border-sage-300 text-warmdark py-2.5 rounded-xl font-medium">
                     <svg class="ic text-sage-600" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg> 054-3162122
                 </a>
@@ -314,15 +328,19 @@ header nav.text-sm { font-size: 1rem; }
                     </p>
 
                     <div class="hero-intro">
-                        <div class="hi-title">לפעמים כל מה שאדם צריך הוא <em>שמישהו יהיה איתו ביחד</em> ויראה אותו בזמנים של קושי ומשבר.</div>
+                        <div class="hi-title">לפעמים משהו בחיים מרגיש כבד יותר: <em>מחשבות שלא מרפות, חוויה של תקיעות</em> או קושי שקשה לשים עליו את האצבע.</div>
+
+                        <div class="hi-script">לפעמים נדמה שהולכים במעגל סגור ולא מוצאים את הדרך החוצה.</div>
+
+                        <div class="hi-body">בזמנים כאלה לא חייבים לחפש את הדרך לבד. אפשר לפנות לעזרה, לפגוש מישהו שיראה אותך, יקשיב ויהיה איתך במה שעובר עליך. יחד אפשר להתחיל למצוא כיוון שיכול להקל.</div>
+
+                        <div class="hi-script">מותר לך לבקש עזרה, ומגיע לך שיהיה איתך מישהו בדרך.</div>
+
+                        <div class="hi-strong">אני מציע טיפול בפסיכותרפיה גוף-נפש, שיחה בגובה העיניים ובקצב שמתאים לך. מרחב שבו אפשר להאט ולמצוא קצת יותר אוויר לנשימה.</div>
 
                         <div class="hi-script">להיפגש. להרגיש. להיות.</div>
 
-                        <div class="hi-body">אם את.ה חווה משבר, חרדה, דיכאון או תחושה של תקיעות אפשר להיות עם הדברים ביחד, ולמצוא דרכים חדשות שישפרו את איכות החיים.</div>
-
-                        <div class="hi-script">זה לגמרי אפשרי.</div>
-
-                        <div class="hi-strong">אני מציע תהליך ייחודי של פסיכותרפיה גוף-נפש - מרחב שמאפשר לחולל שינויים משמעותיים בחיים. מתאים לצעירים ולמבוגרים כאחד.</div>
+                        <div class="hi-body">מוזמנים לתאם שיחת היכרות קצרה, ללא התחייבות.</div>
                     </div>
                     
 
@@ -351,7 +369,7 @@ header nav.text-sm { font-size: 1rem; }
             <p class="about-label text-center font-bold text-sage-700 text-3xl sm:text-4xl">נעים להכיר,</p>
             <div class="bg-white p-8 sm:p-12 rounded-3xl smooth-shadow border border-cream-200 relative overflow-hidden space-y-6">
                 
-                <p class="about-text about-para text-xl sm:text-2xl leading-relaxed">שמי שי, אני מטפל בא.נשים בהתמודדות עם <strong style="font-weight:600">מצבי משבר וקושי נפשי</strong>. כמו כן אני מלווה <strong style="font-weight:600">תהליכים של צמיחה ושל התפתחות אישית</strong>. מציע מפגש בגובה העיניים <strong style="font-weight:600">במרחב בטוח ונטול שיפוטיות</strong>. אני עובד בגישה המבוססת על <strong style="font-weight:600">הקשבה עמוקה</strong> לחווייה הגופנית והמנטלית, <strong style="font-weight:600">בסקרנות, בעדינות, ובכבוד לקצב האישי</strong>. מאמין בכוחה של הנפש לעבור תהליכי ריפוי בתוך קשר טיפולי מיטיב. הטיפול נעשה בשיחה (ללא מגע) ובהשראת <strong style="font-weight:600">גישות מבוססות מיינדפולנס</strong>, התמקדות, AEDP ועוד.</p>
+                <p class="about-text about-para text-xl sm:text-2xl leading-relaxed">שמי שי, אני מטפל בצעירים ובמבוגרים המתמודדים עם <strong style="font-weight:600">מצבי משבר וקושי נפשי</strong>, וכן מלווה אנשים ב<strong style="font-weight:600">תהליכים של צמיחה והתפתחות אישית</strong>. אני מזמין למפגש בגובה העיניים, <strong style="font-weight:600">במרחב בטוח ונטול שיפוטיות</strong>. עובד בגישה המבוססת על <strong style="font-weight:600">הקשבה עמוקה</strong> לחוויה הגופנית והנפשית, מתוך <strong style="font-weight:600">סקרנות וכבוד לקצב האישי</strong>. אני מאמין בכוחה של הנפש לעבור תהליכי ריפוי בתוך קשר טיפולי מיטיב. הטיפול נעשה בשיחה, ללא מגע, ובהשראת <strong style="font-weight:600">גישות מבוססות מיינדפולנס</strong>, התמקדות (Focusing), AEDP וגישות נוספות. אשמח להיפגש ולהכיר.</p>
             </div>
 
             <!-- Personal photo (left side in RTL; above the card on mobile) -->
@@ -399,13 +417,13 @@ header nav.text-sm { font-size: 1rem; }
                         <div class="w-8 h-8 rounded-full bg-sage-100 text-sage-700 flex items-center justify-center shrink-0 mt-0.5">
                             <svg class="ic text-sm" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>
                         </div>
-                        <span class="about-text text-lg sm:text-xl leading-relaxed">אם את.ה חווה <strong style="font-weight:600">קושי בזוגיות</strong> או שקשה לך לקיים מערכת יחסים זוגית יציבה.</span>
+                        <span class="about-text text-lg sm:text-xl leading-relaxed">אם את.ה חווה <strong style="font-weight:600">קשיים במערכות יחסים</strong>.</span>
                     </li>
                     <li class="flex items-start gap-4">
                         <div class="w-8 h-8 rounded-full bg-sage-100 text-sage-700 flex items-center justify-center shrink-0 mt-0.5">
                             <svg class="ic text-sm" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>
                         </div>
-                        <span class="about-text text-lg sm:text-xl leading-relaxed">אם את.ה מרגיש.ה <strong style="font-weight:600">הצפה רגשית מתמדת</strong> ומתקשה לשלוט בתגובות שלך.</span>
+                        <span class="about-text text-lg sm:text-xl leading-relaxed">אם את.ה מרגיש.ה <strong style="font-weight:600">הצפה רגשית</strong> מתמשכת.</span>
                     </li>
                     <li class="flex items-start gap-4">
                         <div class="w-8 h-8 rounded-full bg-sage-100 text-sage-700 flex items-center justify-center shrink-0 mt-0.5">
@@ -462,6 +480,29 @@ header nav.text-sm { font-size: 1rem; }
                         <span>חבר באיגוד ישראלי רב תחומי לפסיכותרפיה.</span>
                     </li>
                 </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- First Session Section -->
+    <section id="first-session" class="py-20 bg-cream-100/60 border-y border-cream-200">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center sec-head">
+                <h2 class="text-3xl sm:text-4xl font-bold text-warmdark">איך נראית פגישה ראשונה?</h2>
+            </div>
+            <div class="bg-white p-8 sm:p-12 rounded-3xl smooth-shadow border border-cream-200 fs-flow">
+                <div class="fs-item">
+                    <h3>נפגשים ומכירים</h3>
+                    <p class="about-text about-para text-lg sm:text-xl leading-relaxed">בפגישה הראשונה נכיר ונשוחח על מה שהביא אותך לפנות עכשיו. <strong style="font-weight:600">אין צורך להגיע עם סיפור מסודר</strong> או לדעת בדיוק מה לומר.</p>
+                </div>
+                <div class="fs-item">
+                    <h3>על מה נדבר?</h3>
+                    <p class="about-text about-para text-lg sm:text-xl leading-relaxed">ננסה להבין יחד <strong style="font-weight:600">מה מעסיק אותך</strong>, מה עובר עליך ומה היית רוצה לקבל מהתהליך הטיפולי. נבדוק מה כרגע זקוק לתשומת לב ומה חשוב לך להביא למפגש.</p>
+                </div>
+                <div class="fs-item">
+                    <h3>בקצב שלך</h3>
+                    <p class="about-text about-para text-lg sm:text-xl leading-relaxed">אפשר לשתף במה שמתאים לך, <strong style="font-weight:600">בסדר ובקצב שלך</strong>. אין צורך לספר הכול בפגישה הראשונה. נתקדם בהדרגה, מתוך הקשבה, סקרנות וכבוד למה שמתאים לך.</p>
+                </div>
             </div>
         </div>
     </section>
@@ -538,10 +579,10 @@ header nav.text-sm { font-size: 1rem; }
             <div class="bg-white p-8 sm:p-14 rounded-3xl smooth-shadow border border-cream-200 space-y-6">
                 <div class="space-y-4 text-gray-700 text-lg leading-relaxed">
                     <p>
-                        פסיכותרפיה גופנית-נפשית היא גישה טיפולית שבה אנחנו לא רק מדברים על הדברים, אלא גם <strong style="font-weight:600">מקשיבים למה שהגוף מספר</strong>. הרבה פעמים אנחנו מנסים לפתור קשיים, לשחרר לחץ או להסיר חסמים בעזרת הראש. אבל <strong style="font-weight:600">הגוף שלנו שומר זיכרונות, מתחים ורגשות</strong> שאולי פספסנו או השתקנו ביום-יום. <strong style="font-weight:600">ההתייחסות לתחושות הגוף</strong>, הרגש והמחשבה מאפשרת גישה אל הנפש ומסייעת <strong style="font-weight:600">לשחרר דפוסים ישנים</strong> מהשורש, הרבה מעבר למה שמילים לבדן יכולות לעשות.
+                        פסיכותרפיה גופנית-נפשית היא גישה טיפולית שבה לא רק מדברים על הדברים, אלא גם <strong style="font-weight:600">מקשיבים למה שהגוף מספר</strong>. הרבה פעמים אנחנו מנסים לפתור קשיים, לשחרר לחץ או להסיר חסמים בעזרת הראש. אבל גם <strong style="font-weight:600">הגוף שומר זיכרונות, מתחים ורגשות חשובים</strong> שאולי אינם נגישים למודעות. <strong style="font-weight:600">ההתייחסות לתחושות הגוף</strong>, לרגש ולמחשבה יכולה <strong style="font-weight:600">לפתוח שער נוסף אל הלא מודע</strong> ולאפשר מפגש עם רבדים נוספים של החוויה.
                     </p>
                     <p>
-                        העבודה משלבת <strong style="font-weight:600">גישה מבוססת מיינדפולנס</strong> - כלומר, פיתוח יכולת להיות נוכחים ברגע הזה בסקרנות ובקבלה, בלי שיפוטיות. דרך <strong style="font-weight:600">תשומת לב עדינה לתחושות הפיזיות ולנשימה</strong>, אנחנו יוצרים <strong style="font-weight:600">מרחב בטוח</strong> שבו אפשר לפגוש רגשות מורכבים, <strong style="font-weight:600">לפוגג חרדות ולגלות כוחות פנימיים</strong> שקיימים בך, <strong style="font-weight:600">בקצב שלך ובחיבור עמוק לעצמך</strong>.
+                        העבודה משלבת <strong style="font-weight:600">גישה מבוססת מיינדפולנס</strong> - כלומר, נוכחות קשובה למה שקורה ברגע הזה בסקרנות, בקבלה וללא שיפוטיות. דרך <strong style="font-weight:600">תשומת לב עדינה לתחושות הפיזיות ולנשימה</strong>, אנחנו יוצרים מרחב שבו אפשר לפגוש רגשות מורכבים, <strong style="font-weight:600">ולגלות כוחות פנימיים</strong>. הטיפול מתקיים בשיחה, ללא מגע, בתוך קשר טיפולי מיטיב ו<strong style="font-weight:600">בקצב המותאם לאדם</strong>.
                     </p>
                 </div>
             </div>
