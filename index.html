@@ -1,12 +1,21 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl"><head><meta charset="UTF-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18552887848"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-18552887848');
+</script>
+
     
     <meta name="theme-color" content="#faf7f2">
-    <meta name="description" content="ד&quot;ר שי רביד | פסיכותרפיסט גוף-נפש">
+    <meta name="description" content="ד&quot;ר שי רביד, פסיכותרפיסט גוף-נפש. טיפול פרטני לצעירים ולמבוגרים בקליניקה בפרדס חנה-כרכור או בזום. שיחת היכרות ללא התחייבות.">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="he_IL">
     <meta property="og:title" content="ד&quot;ר שי רביד | פסיכותרפיסט גוף-נפש">
-    <meta property="og:description" content="טיפול פרטני לצעירים ולמבוגרים.">
+    <meta property="og:description" content="ד&quot;ר שי רביד, פסיכותרפיסט גוף-נפש. טיפול פרטני לצעירים ולמבוגרים בקליניקה בפרדס חנה-כרכור או בזום. שיחת היכרות ללא התחייבות.">
     <meta property="og:image" content="https://www.shyravid.com/shay-thumb.jpg">
     <meta property="og:image:width" content="250">
     <meta property="og:image:height" content="250">
@@ -215,6 +224,62 @@ main > section.relative { background-image: none; background-color: #faf7f2; }
 main section .rounded-3xl.border-cream-200, main section .rounded-3xl.border-sage-200 { background-color: #ffffff; border-color: #54692c; }
 main section .rounded-2xl.bg-white.border { background-color: #faf7f2; }
 
+/* ===== hero: mobile-first, fits the first screen (iPhone 390x844) ===== */
+main > section.hero-m { padding: 0.75rem 0 2rem; }
+.hm-wrap { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1rem; max-width: 30rem; margin-inline: auto; }
+.hm-photo { flex: none; width: 160px; height: 160px; border-radius: 50%; overflow: hidden; border: 2px solid #a8e0b9; background: #e3ebe3; }
+.hm-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; }
+.hm-text { width: 100%; }
+h1.hm-name { font-size: 2.25rem; line-height: 1.15; margin: 0; }
+.hm-role { margin-top: 0.25rem; font-size: 1.05rem; line-height: 1.4; color: #54692c; }
+.hm-lead { margin-top: 0.875rem; font-weight: 700; font-size: 1.2rem; line-height: 1.45; color: #3b3731; text-wrap: balance; }
+.hm-loc { margin-top: 0.5rem; font-size: 0.9rem; line-height: 1.4; color: #54692c; }
+.hm-cta { margin-top: 1.125rem; display: flex; flex-direction: column; gap: 0.625rem; }
+a.hm-btn { display: flex; align-items: center; justify-content: center; gap: 0.6rem; width: 100%; height: 3.5rem; box-sizing: border-box; border-radius: 0.75rem; font-weight: 600; font-size: 1.1rem; text-decoration: none; transition: background-color .2s, color .2s; }
+a.hm-btn .ic { font-size: 1.35rem; flex: none; }
+a.hm-btn span { white-space: nowrap; }
+a.hm-wa { background: #25d366; color: #fff; border: 2px solid #25d366; }
+a.hm-wa:hover { background: #1ebe5b; border-color: #1ebe5b; }
+a.hm-tel { background: transparent; color: #54692c; border: 2px solid #54692c; }
+a.hm-tel:hover { background: #54692c; color: #fff; }
+@media (min-width: 769px) {
+    main > section.hero-m { padding: 2.5rem 0 3rem; }
+    .hm-wrap { flex-direction: row; align-items: center; text-align: right; gap: 3.5rem; max-width: 56rem; }
+    .hm-photo { width: 260px; height: 260px; border-width: 3px; }
+    .hm-text { flex: 1; min-width: 0; }
+    h1.hm-name { font-size: clamp(2.5rem, 1.6rem + 1.6vw, 3rem); }
+    .hm-role { font-size: 1.3rem; }
+    .hm-lead { font-size: 1.5rem; margin-top: 1.25rem; }
+    .hm-loc { font-size: 1rem; margin-top: 0.75rem; }
+    .hm-cta { flex-direction: row; margin-top: 1.5rem; }
+    a.hm-btn { flex: 1 1 0; min-width: 0; }
+}
+
+a.contact-btn span { white-space: nowrap; }
+@media (min-width: 768px) and (max-width: 1023px) {
+    a.contact-btn { font-size: 0.9rem; gap: 0.4rem; padding: 0 0.25rem; }
+    .hm-cta { flex-direction: column; }
+    a.hm-btn { flex: none; width: 100%; max-width: 22rem; }
+}
+
+.hm-trust { margin-top: 0.875rem; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
+.hm-trust-logo { flex: none; display: inline-flex; background: #fff; border: 1px solid #ece6d8; border-radius: 0.5rem; padding: 2px 6px; }
+.hm-trust-logo img { height: 28px; width: auto; display: block; }
+.hm-trust p { margin: 0; font-size: 13px; line-height: 1.5; color: #6d675c; text-wrap: balance; }
+@media (min-width: 769px) { .hm-trust { flex-direction: row; align-items: center; gap: 0.75rem; margin-top: 1.25rem; } }
+/* ===== mobile sticky contact bar (phones only) ===== */
+.m-bar { display: none; }
+@media (max-width: 768px) {
+    body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
+    .floating-wa { display: none !important; }
+    .m-bar { display: flex; gap: 0.625rem; position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; box-sizing: border-box; background: #fff; border-top: 1px solid #e3dccb; padding: 0.5rem 0.75rem calc(0.5rem + env(safe-area-inset-bottom, 0px)); transform: translateY(100%); visibility: hidden; transition: transform .25s ease, visibility 0s linear .25s; }
+    .m-bar.show { transform: none; visibility: visible; transition: transform .25s ease; }
+    .m-bar a { flex: 1 1 0; min-width: 0; min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 0.6rem; box-sizing: border-box; border-radius: 0.75rem; font-weight: 600; font-size: 1.1rem; line-height: 1.2; text-decoration: none; white-space: nowrap; }
+    .m-bar a .ic { font-size: 1.35rem; flex: none; }
+    .m-bar .m-wa { background: #25d366; color: #fff; border: 2px solid #25d366; }
+    .m-bar .m-tel { background: #fff; color: #54692c; border: 2px solid #54692c; }
+}
+
 /* sizes */
 body h3[class] { font-size: 1.75rem; line-height: 1.3; }
 .text-lg { font-size: 1.2rem; }
@@ -291,10 +356,10 @@ body header .hdr-sub { display: block; margin-top: 0.2rem; font-weight: 400; fon
             <a href="#method" class="block text-gray-700 hover:text-sage-700 font-medium py-1">על שיטת הטיפול</a>
             <div class="pt-2 border-t border-cream-200 flex flex-col gap-2 md:hidden">
                 <a href="tel:+972543162122" class="flex items-center justify-center gap-2 bg-cream-50 border border-sage-300 text-warmdark py-2.5 rounded-xl font-medium">
-                    <svg class="ic text-sage-600" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg> 054-3162122
+                    <svg class="ic text-sage-600" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg> להתקשר: 054-316-2122
                 </a>
                 <a href="https://wa.me/972543162122?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%A9%D7%99%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%90%D7%9C%D7%99%D7%9A%20%D7%93%D7%A8%D7%9A%20%D7%94%D7%90%D7%AA%D7%A8.%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%AA%D7%90%D7%9D%20%D7%A9%D7%99%D7%97%D7%94%20%D7%95%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%94%D7%98%D7%99%D7%A4%D7%95%D7%9C." target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 wa-btn text-white py-2.5 rounded-xl font-medium">
-                    <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-whatsapp"/></svg> ווצאפ
+                    <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-whatsapp"/></svg> לתיאום שיחת היכרות
                 </a>
             </div>
         </div>
@@ -312,50 +377,55 @@ body header .hdr-sub { display: block; margin-top: 0.2rem; font-weight: 400; fon
     <main>
 
     <!-- Hero Section -->
-    <section class="relative pt-12 pb-20 md:pt-20 md:pb-32 overflow-hidden bg-gradient-to-b from-cream-100 to-cream-50">
+    <section class="hero-m relative overflow-hidden bg-gradient-to-b from-cream-100 to-cream-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="max-w-3xl mx-auto">
-                
-                <!-- Text Column (Right side in RTL) -->
-                <div class="space-y-6 text-center">
-                    
-                    <h1 class="hero-name font-bold text-sage-700 leading-tight">
-                        ד"ר שי רביד
-                    </h1>
-                    
-                    <p class="text-xl sm:text-2xl font-medium text-sage-700">
-                        פסיכותרפיסט גוף-נפש
-                    </p>
-
-                    <div class="hero-intro">
-                        <div class="hi-title">לפעמים משהו בחיים נהיה כבד: <em>המחשבות לא מרפות, יש חוויה של תקיעות</em> או תחושה שהולכים במעגל בלי למצוא מוצא.</div>
-
-                        <div class="hi-script">בזמנים כאלה לא חייבים לחפש את הדרך לבד.</div>
-
-                        <div class="hi-body">אפשר לפנות לעזרה, לפגוש מישהו שיראה אותך, יקשיב ויהיה איתך במה שעובר עליך. יחד אפשר להתחיל למצוא כיוון שיכול לעזור לך להרגיש טוב יותר.</div>
-
-                        <div class="hi-strong">אני מציע טיפול בפסיכותרפיה גוף-נפש, שיחה בגובה העיניים ובקצב שמתאים לך. מרחב שבו אפשר להאט ולמצוא קצת יותר אוויר לנשימה.</div>
-
-                        <div class="hi-script">להיפגש. להרגיש. להיות.</div>
-
-                        <div class="hi-body">מוזמנים לתאם שיחת היכרות קצרה, ללא התחייבות.</div>
+            <div class="hm-wrap">
+                <div class="hm-photo">
+                    <img src="shay-photo.webp" alt="ד&quot;ר שי רביד" width="160" height="160" fetchpriority="high" decoding="async" onerror="this.src='https://placehold.co/600x750/e3ebe3/486148?text=ד%22ר+שי+רביד'">
+                </div>
+                <div class="hm-text">
+                    <h1 class="hero-name hm-name font-bold text-sage-700 leading-tight">ד"ר שי רביד</h1>
+                    <div class="hm-role">פסיכותרפיסט גוף-נפש</div>
+                    <div class="hm-lead">כשמשהו בחיים נהיה כבד, לא חייבים לעבור את זה לבד</div>
+                    <div class="hm-loc">קליניקה בפרדס חנה-כרכור · או בזום</div>
+                    <div class="hm-cta">
+                        <a href="https://wa.me/972543162122?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%A9%D7%99%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%90%D7%9C%D7%99%D7%9A%20%D7%93%D7%A8%D7%9A%20%D7%94%D7%90%D7%AA%D7%A8.%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%AA%D7%90%D7%9D%20%D7%A9%D7%99%D7%97%D7%94%20%D7%95%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%94%D7%98%D7%99%D7%A4%D7%95%D7%9C." target="_blank" rel="noopener noreferrer" class="hm-btn hm-wa">
+                            <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-whatsapp"/></svg>
+                            <span>לתיאום שיחת היכרות</span>
+                        </a>
+                        <a href="tel:+972543162122" class="hm-btn hm-tel">
+                            <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-phone-flip"/></svg>
+                            <span>להתקשר: 054-316-2122</span>
+                        </a>
                     </div>
-                    
-
-
-                    <div class="hero-cta flex flex-wrap items-center justify-center gap-4 pt-2">
-                        <a href="https://wa.me/972543162122?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%A9%D7%99%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%90%D7%9C%D7%99%D7%9A%20%D7%93%D7%A8%D7%9A%20%D7%94%D7%90%D7%AA%D7%A8.%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%AA%D7%90%D7%9D%20%D7%A9%D7%99%D7%97%D7%94%20%D7%95%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%94%D7%98%D7%99%D7%A4%D7%95%D7%9C." target="_blank" rel="noopener noreferrer" class="hero-btn hb-wa wa-btn text-white px-8 py-4 rounded-xl font-semibold text-base transition shadow-lg flex items-center gap-3">
-                            <svg class="ic text-2xl" aria-hidden="true" focusable="false"><use href="#i-whatsapp"/></svg>
-                            <span>ווצאפ</span>
-                        </a>
-                        <a href="tel:+972543162122" class="hero-btn hb-phone bg-cream-200 hover:bg-cream-300 text-warmdark px-6 py-4 rounded-xl font-semibold text-base transition flex items-center gap-2 border border-sage-200">
-                            <svg class="ic text-sage-700" aria-hidden="true" focusable="false"><use href="#i-phone-flip"/></svg>
-                            <span>054-3162122</span>
-                        </a>
+                    <div class="hm-trust">
+                        <span class="hm-trust-logo"><img src="igud-logo.jpg" alt="איגוד ישראלי רב-תחומי לפסיכותרפיה" width="98" height="28" decoding="async"></span>
+                        <p>בוגר הכשרה ארבע-שנתית בפסיכותרפיה גופנית-נפשית, מרכז שילוב ואוניברסיטת חיפה · חבר האיגוד הישראלי הרב-תחומי לפסיכותרפיה</p>
                     </div>
                 </div>
+            </div>
+        </div>
+    </section>
 
+    <!-- Intro text (moved from the hero) -->
+    <section class="py-20 bg-cream-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center">
+                <div class="hero-intro">
+                <div class="hi-title">לפעמים משהו בחיים נהיה כבד: <em>המחשבות לא מרפות, יש חוויה של תקיעות</em> או תחושה שהולכים במעגל בלי למצוא מוצא.</div>
 
+                <div class="hi-script">בזמנים כאלה לא חייבים לחפש את הדרך לבד.</div>
+
+                <div class="hi-body">אפשר לפנות לעזרה, לפגוש מישהו שיראה אותך, יקשיב ויהיה איתך במה שעובר עליך. יחד אפשר להתחיל למצוא כיוון שיכול לעזור לך להרגיש טוב יותר.</div>
+
+                <div class="hi-strong">אני מציע טיפול בפסיכותרפיה גוף-נפש, שיחה בגובה העיניים ובקצב שמתאים לך. מרחב שבו אפשר להאט ולמצוא קצת יותר אוויר לנשימה.</div>
+
+                <div class="hi-script">להיפגש. להרגיש. להיות.</div>
+
+                <div class="hi-body">מוזמנים לתאם שיחת היכרות קצרה, ללא התחייבות.</div>
+                
+                <div class="hi-body"><strong style="font-weight:600">הקליניקה נמצאת בפרדס חנה-כרכור, קרוב לחדרה, בנימינה, זכרון יעקב וקיסריה.</strong> <strong style="font-weight:600">מי שמעדיף, יכול להיפגש גם בזום.</strong></div>
+            </div>
             </div>
         </div>
     </section>
@@ -370,17 +440,6 @@ body header .hdr-sub { display: block; margin-top: 0.2rem; font-weight: 400; fon
                 <p class="about-text about-para text-xl sm:text-2xl leading-relaxed">שמי שי, אני מטפל בצעירים ובמבוגרים המתמודדים עם <strong style="font-weight:600">מצבי משבר וקושי נפשי</strong>, וכן מלווה אנשים ב<strong style="font-weight:600">תהליכים של צמיחה והתפתחות אישית</strong>. אני מזמין למפגש בגובה העיניים, <strong style="font-weight:600">במרחב בטוח ונטול שיפוטיות</strong>. עובד בגישה המבוססת על <strong style="font-weight:600">הקשבה עמוקה</strong> לחוויה הגופנית והנפשית, מתוך <strong style="font-weight:600">סקרנות וכבוד לקצב האישי</strong>. אני מאמין בכוחה של הנפש לעבור תהליכי ריפוי בתוך קשר טיפולי מיטיב. הטיפול נעשה בשיחה, ללא מגע, ובהשראת <strong style="font-weight:600">גישות מבוססות מיינדפולנס</strong>, התמקדות (Focusing), AEDP וגישות נוספות. אשמח להיפגש ולהכיר.</p>
             </div>
 
-            <!-- Personal photo (left side in RTL; above the card on mobile) -->
-            <div class="about-photo">
-                <div class="relative w-full">
-                    <div class="absolute -inset-4 bg-sage-200/50 rounded-full blur-2xl -z-10 transform scale-95"></div>
-                    <div class="bg-white p-4 rounded-3xl smooth-shadow border border-sage-100 relative">
-                        <div class="aspect-[4/5] rounded-2xl overflow-hidden bg-sage-50 relative flex items-center justify-center">
-                            <img src="shay-photo.webp" alt="ד&quot;ר שי רביד" width="600" height="750" class="w-full h-full object-cover" fetchpriority="high" decoding="async" onerror="this.src='https://placehold.co/600x750/e3ebe3/486148?text=ד%22ר+שי+רביד'">
-                        </div>
-                    </div>
-                </div>
-            </div>
             </div>
         </div>
     </section>
@@ -521,11 +580,11 @@ body header .hdr-sub { display: block; margin-top: 0.2rem; font-weight: 400; fon
                 <div class="contact-row">
                     <a href="https://wa.me/972543162122?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%A9%D7%99%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%90%D7%9C%D7%99%D7%9A%20%D7%93%D7%A8%D7%9A%20%D7%94%D7%90%D7%AA%D7%A8.%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%AA%D7%90%D7%9D%20%D7%A9%D7%99%D7%97%D7%94%20%D7%95%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%94%D7%98%D7%99%D7%A4%D7%95%D7%9C." target="_blank" rel="noopener noreferrer" class="contact-btn inline-flex items-center wa-btn text-white rounded-xl font-medium transition shadow-md">
                         <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-whatsapp"/></svg>
-                        <span>ווצאפ</span>
+                        <span>לתיאום שיחת היכרות</span>
                     </a>
                     <a href="tel:+972543162122" class="contact-btn neutral inline-flex items-center bg-cream-200 hover:bg-cream-300 text-warmdark rounded-xl font-medium transition">
                         <svg class="ic text-sage-700" aria-hidden="true" focusable="false"><use href="#i-phone-flip"/></svg>
-                        <span>054-3162122</span>
+                        <span>להתקשר: 054-316-2122</span>
                     </a>
                     <div class="email-cell">
                         <a href="mailto:shyravid@gmail.com" class="contact-btn neutral inline-flex items-center bg-cream-200 hover:bg-cream-300 text-warmdark rounded-xl font-medium transition">
@@ -705,6 +764,7 @@ body header .hdr-sub { display: block; margin-top: 0.2rem; font-weight: 400; fon
                 // no-cors: Google does not return a readable response, so a resolved request is treated as success
                 await fetch(GFORM_ACTION, { method: 'POST', mode: 'no-cors', body: fd });
                 cfStatus.textContent = 'תודה! ההודעה נשלחה, אחזור אליך בהקדם.';
+                if (typeof gtag === 'function') gtag('event', 'conversion', {'send_to': 'AW-18552887848/K6qICNSU_cgdEKi02o5F'});
                 cf.reset();
             } catch (err) {
                 cfStatus.textContent = 'לא הצלחתי לשלוח. אפשר ליצור קשר בטלפון או בווצאפ.';
@@ -786,4 +846,32 @@ body header .hdr-sub { display: block; margin-top: 0.2rem; font-weight: 400; fon
     </script>
 
 
+<div class="m-bar" id="m-bar">
+    <a href="https://wa.me/972543162122?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%A9%D7%99%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%90%D7%9C%D7%99%D7%9A%20%D7%93%D7%A8%D7%9A%20%D7%94%D7%90%D7%AA%D7%A8.%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%AA%D7%90%D7%9D%20%D7%A9%D7%99%D7%97%D7%94%20%D7%95%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%94%D7%98%D7%99%D7%A4%D7%95%D7%9C." target="_blank" rel="noopener noreferrer" class="m-wa"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-whatsapp"/></svg><span>שיחת היכרות</span></a>
+    <a href="tel:+972543162122" class="m-tel"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-phone-flip"/></svg><span>להתקשר</span></a>
+</div>
+<script>
+(function () {
+  var bar = document.getElementById('m-bar');
+  var hero = document.querySelector('section.hero-m');
+  if (!bar || !hero) return;
+  if (!('IntersectionObserver' in window)) { bar.classList.add('show'); return; }
+  new IntersectionObserver(function (entries) {
+    var e = entries[0];
+    bar.classList.toggle('show', !e.isIntersecting && e.boundingClientRect.bottom < 0);
+  }).observe(hero);
+})();
+</script>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest('a');
+  if (!a || typeof gtag !== 'function') return;
+  var href = a.getAttribute('href') || '';
+  if (href.indexOf('wa.me') !== -1) {
+    gtag('event', 'conversion', {'send_to': 'AW-18552887848/V-caCM6U_cgdEKi02o5F'});
+  } else if (href.indexOf('tel:') === 0) {
+    gtag('event', 'conversion', {'send_to': 'AW-18552887848/phIbCNGU_cgdEKi02o5F'});
+  }
+});
+</script>
 </body></html>
